@@ -19,7 +19,7 @@ An interactive 3D visualization of my smartphone(Galaxy A30s) built using **HTML
 1. Clone the repository:
 
    ```bash
-   https://github.com/Mr-Ji10/3D-phone.git
+   git clone https://github.com/Mr-Ji10/3D-phone.git
    ```
 
 2. Open the project folder.
