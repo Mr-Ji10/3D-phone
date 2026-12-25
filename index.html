@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+*{
+	user-select: none;
+	-webkit-user-drag:none;
+}
+body{
+	background:#3c3c3c;
+	margin: 0;
+	padding: 0;
+	height: 100vh;
+	perspective:1000px;
+	display:flex;
+	justify-content: center;
+	align-items: center;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.guide{
+	position: absolute;
+	top: 10px;
+	left:10px;
+	cursor:pointer;
+	color: #fff;
+	text-decoration: underline;
+	font-size: 14px;
+	opacity: 0.8;
+	transition: 0.2s;
+}
+.guide:hover{
+	opacity: 1;
+}
+#all{
+	transition: 3s ease-out;
+	transform-style:preserve-3d;
+	display:flex;
+	justify-content: center;
+	align-items: center;
+}
+
+#all > div{
+	transform-style: preserve-3d;
+	position:absolute;
+	border: 1px solid transparent;
+	background: #5CE4BE;
+}
+
+/*  phone body and design   */
+
+#all.cube > div:nth-child(1){
+	transform:translateZ(7px);
+	width: 250PX;
+	height: 520px;
+	border-radius: 15px;
+}
+
+#all.cube > div:nth-child(2){
+	transform:rotateY(90deg) translateZ(125px);
+	width: 14px;
+	height: 500px;
+}
+#all.cube > div:nth-child(3){
+	transform: rotateY(180deg) translateZ(7px);
+	width: 250PX;
+	height: 520px;
+	border-radius: 15px;
+}
+
+#all.cube > div:nth-child(4){
+	transform:rotateY(-90deg) translateZ(125px);
+	width: 14px;
+	height: 500px;
+}
+
+#all.cube > div:nth-child(5){
+	transform:rotateX(90deg) translateZ(260px);
+	height: 14px;
+	width: 230px;
+}
+#all.cube > div:nth-child(6){
+	transform:rotateX(-90deg) translateZ(260px);
+	height: 14px;
+	width: 230px;
+}
+
+#all.cube > div::after , #all.cube > div::before{
+	content: "";
+	position: absolute;
+	background: #5CE4BE;
+}
+
+#all.cube > div:nth-child(6)::before{
+	height: 100%;
+	width: 10px;
+	left: -9px;
+	transform:rotateY(-24deg) translateZ(-2px);
+}
+
+#all.cube > div:nth-child(6)::after{
+	height: 100%;
+	width: 10px;
+	right: -9px;
+	transform:rotateY(24deg) translateZ(-2px);
+}
+
+#all.cube > div:nth-child(5)::before{
+	height: 100%;
+	width: 10px;
+	left: -9px;
+	transform:rotateY(-24deg) translateZ(-2px);
+}
+
+#all.cube > div:nth-child(5)::after{
+	height: 100%;
+	width: 10px;
+	right: -9px;
+	transform:rotateY(24deg) translateZ(-2px);
+}
+
+#all.cube > div:nth-child(2)::after{
+	width: 100%;
+	height: 10px;
+	bottom: -9px;
+	right: 0px;
+	transform:rotateX(-24deg) translateZ(-2px);
+}
+
+#all.cube > div:nth-child(2)::before{
+	width: 100%;
+	height: 10px;
+	top: -9px;
+	right: 0px;
+	transform:rotateX(24deg) translateZ(-2px);
+}
+
+#all.cube > div:nth-child(4)::after{
+	width: 100%;
+	height: 10px;
+	bottom: -9px;
+	right: 0px;
+	transform:rotateX(-24deg) translateZ(-2px);
+}
+
+#all.cube > div:nth-child(4)::before{
+	width: 100%;
+	height: 10px;
+	top: -9px;
+	right: 0px;
+	transform:rotateX(24deg) translateZ(-2px);
+}
+
+.camera{
+	width: 30px;
+	height: 92px;
+	margin:10px 0 0 10px ;
+	border-radius: 30px;
+	transform-style:preserve-3d;
+	transform: translateZ(.5px);
+	position: relative;
+}
+.camera > div{
+	position: absolute;
+	top: 0;
+	left: 0;
+	background: #0EA792;
+	width: 100%;
+	height: 100%;
+	border-radius: 30px;
+}
+.camera > .last{
+	background: #1E1E1E;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-around;
+}
+.camera > .last > div{
+	background: #DADADA;
+	border-radius:100%;
+	width: 22px;
+	height: 22px;
+	position: relative;
+}
+
+.camera > .last > div:nth-of-type(1) > div:nth-of-type(1){
+	border-radius:100%;
+	position: absolute;
+	inset:2px;
+	background: #1E1E1E;
+}
+
+.camera > .last > div:nth-of-type(1) > div:nth-of-type(2){
+	border-radius:100%;
+	position: absolute;
+	inset:4px;
+	background: #7F7F7F;
+}
+
+.camera > .last > div:nth-of-type(1) > div:nth-of-type(3){
+	border-radius:100%;
+	position: absolute;
+	inset:9px;
+	background: #1E1E1E;
+}
+
+.camera > .last > div:nth-of-type(2) > div:nth-of-type(1){
+	border-radius:100%;
+	position: absolute;
+	inset:2px;
+	background: #1E1E1E;
+}
+
+.camera > .last > div:nth-of-type(2) > div:nth-of-type(2){
+	border-radius:100%;
+	position: absolute;
+	inset:4px;
+	background: #7F7F7F;
+}
+
+.camera > .last > div:nth-of-type(2) > div:nth-of-type(3){
+	border-radius:100%;
+	position: absolute;
+	inset:7px;
+	background: #AFADAC;
+}
+
+.camera > .last > div:nth-of-type(2) > div:nth-of-type(4){
+	border-radius:100%;
+	position: absolute;
+	inset:9px;
+	background: #1E1E1E;
+}
+
+.camera > .last > div:nth-of-type(3) > div:nth-of-type(1){
+	border-radius:100%;
+	position: absolute;
+	inset:1.5px;
+	background: #1E1E1E;
+}
+
+.camera > .last > div:nth-of-type(3) > div:nth-of-type(2){
+	border-radius:100%;
+	position: absolute;
+	inset:3px;
+	background: #AFADAC;
+}
+
+.camera > .last > div:nth-of-type(3) > div:nth-of-type(3){
+	border-radius:100%;
+	position: absolute;
+	inset:4.5px;
+	background: #1E1E1E;
+}
+
+.camera > .last > div:nth-of-type(3) > div:nth-of-type(4){
+	border-radius:100%;
+	position: absolute;
+	inset:6px;
+	background: #7F7F7F;
+}
+
+.camera > .last > div:nth-of-type(3) > div:nth-of-type(5){
+	border-radius:100%;
+	position: absolute;
+	inset:9px;
+	background: #1E1E1E;
+}
+
+.logo{
+	position: absolute;
+	top: 28%;
+	left: 50%;
+	transform: translateX(-50%);
+	color:#AFADAC;
+	font-family:sans-serif;
+}
+.lightPower{
+	transform-style: preserve-3d;
+	width: 14px;
+	height: 14px;
+	border-radius: 100%;
+	background: #0EA792;
+	margin:12px 0 0 18px ;
+	transform: translateZ(.5px);
+}
+.lightPower > div{
+	position: absolute;
+	top: 0;
+	left: 0;
+	background: #0EA792;
+	width: 100%;
+	height: 100%;
+	border-radius: 30px;
+}
+.lightPower > .last{
+	background: #E3E0DB;
+}
+
+.lightPower > .active{
+	box-shadow: 0 0 300px 200px #fff , 0 0 250px 150px #fff inset;
+}
+
+.lightPower > .last > div{
+	position: absolute;
+	border: 1px solid #C3C2C0;
+	border-radius: 100%;
+}
+
+.prism{
+	display: none;
+}
+
+@supports (clip-path: polygon(0% 0% , 0% 100% ,  100% 100%,100% 60% )){
+	.prism{
+		display: block;
+		width: 100%;
+		height: 330px;
+		position: absolute;
+		bottom: 0;
+		background: #4dfbf2da;
+		clip-path: polygon(0% 0% , 0% 100% ,  100% 100%,100% 60% );
+		border-bottom-right-radius: 15px;
+		border-bottom-left-radius: 15px;
+	}
+}
+
+#all.cube > div:nth-child(5) > div{
+	position: absolute;
+	background: #1E1E1E;
+	width: 3px;
+	height: 3px;
+	border-radius: 100%;
+	left:80px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+#all.cube > div:nth-child(6) > div:nth-of-type(1){
+	position: absolute;
+	background: #1E1E1E;
+	width: 9px;
+	height: 9px;
+	border-radius: 100%;
+	left:40px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+#all.cube > div:nth-child(6) > div:nth-of-type(1)::after{
+	content: "";
+	position: absolute;
+	height: 4px;
+	width: 2px;
+	border-radius: 1px;
+	left: 0.5px;
+	background: #C3C2C0;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+#all.cube > div:nth-child(6) > div:nth-of-type(2){
+	position: absolute;
+	background: #1E1E1E;
+	width: 20px;
+	height: 8px;
+	border-radius: 5px;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50% , -50%);
+}
+#all.cube > div:nth-child(6) > div:nth-of-type(2)::after{
+	content: "";
+	position: absolute;
+	background: #767472;
+	height: 2px;
+	width: 14px;
+	border-radius: 1px;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50% , -50%);
+}
+
+#all.cube > div:nth-child(6) > div:nth-of-type(3){
+	position: absolute;
+	background: #1E1E1E;
+	width: 3px;
+	height: 3px;
+	border-radius: 100%;
+	right:65px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+#all.cube > div:nth-child(6) > div:nth-of-type(4){
+	position: absolute;
+	display: flex;
+	gap: 2px;
+	right:20px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+#all.cube > div:nth-child(6) > div:nth-of-type(4) > span{
+	height: 7px;
+	width: 3px;
+	border-radius: 4px;
+	background: #1E1E1E;
+}
+
+#all.cube > div:nth-child(4) > div:nth-of-type(1){
+	margin:30px auto 0;
+	width: 6px;
+	height: 70px;
+	border-radius: 7px;
+	border: 0.5px solid #0EA792;
+	position: relative;
+}
+
+
+#all.cube > div:nth-child(4) > div:nth-of-type(2){
+	margin:10px auto 0;
+	background: #1E1E1E;
+	width: 5px;
+	height: 5px;
+	border-radius: 100%;
+}
+#all.cube > div:nth-child(2) > div:nth-of-type(1){
+	transform-style: preserve-3d;
+	margin:45px auto 0;
+	width: 6px;
+	height: 90px;
+	border-radius: 7px;
+	border: 0.5px solid #0EA792;
+	position: relative;
+}
+
+#all.cube > div:nth-child(2) > div:nth-of-type(2){
+	transform-style: preserve-3d;
+	margin:25px auto 0;
+	width: 6px;
+	height: 40px;
+	border-radius: 7px;
+	border: 0.5px solid #0EA792;
+	position: relative;
+	cursor: pointer;
+}
+
+#all.cube > div:nth-child(2) > div:nth-of-type(2) > *{
+	transition:0.4s;
+}
+#all.cube > div:nth-child(2) > .active > div{
+	transform: translateZ(0px) !important; 
+}
+
+#all.cube > div:nth-child(2) > div:nth-of-type(2) > div , #all.cube > div:nth-child(2) > div:nth-of-type(1) > div{
+	position: absolute;
+	top: 0;
+	left: 0;
+	border-radius: 7px;
+	width: 6px;
+	background: #0EA792;
+}
+
+#all.cube > div:nth-child(2) > div:nth-of-type(1) > div{
+	height: 90px;
+}
+
+#all.cube > div:nth-child(2) > div:nth-of-type(2) > div{
+	height: 40px;
+}
+#all.cube > div:nth-child(2) > div:nth-of-type(1) > div:last-child , #all.cube > div:nth-child(2) > div:nth-of-type(2) > div:last-child{
+	background: #5CE4BE;
+}
+
+/* mainPage */
+
+.mainPage{
+	position: relative;
+	width: 100%;
+	height: 100%;
+	border-radius: 15px;
+	overflow: hidden;
+}
+
+.mainPage > .blackScr{
+	z-index: 100;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: #1E1E1E;
+	border-radius: 15px;
+	opacity: 1;
+	visibility: visible;
+}
+.mainPage.active > .blackScr{
+	opacity: 0;
+	visibility: hidden;
+	transition: 0.5s;
+}
+.mainPage > .lockPage{
+	position: relative;
+	z-index: 50;
+	width: 100%;
+	height: 100%;
+	background: url("img/IMG_20240830_190155_252.jpg");
+	border-radius: 15px;
+	background-size: cover;
+	clip-path: circle(250% at center center);
+	color: #fff;
+}
+
+.mainPage > .lockPage.active{
+	clip-path: circle(0% at center center);
+	transition: 0.5s;
+}
+.mainPage > .lockPage > p{
+	position: absolute;
+	left: 50%;
+	bottom: 20px;
+	transform: translateX(-50%);
+	font-size:14px;
+}
+.mainPage > .lockPage > .clock{
+	position: relative;
+	top: 70px;
+	margin:0 auto 0;
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	gap: 5px;
+	width: fit-content;
+	font-size:35px;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.mainPage > .lockPage > .clock > :last-child{
+	font-size: 12px;
+	opacity: 0.9;
+}
+
+.mainPage > .appPage{
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: 15px;
+}
+.mainPage > .appPage > img{
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: blur(10px);
+}
+
+.mainPage .apps{
+	position: relative;
+	z-index: 10;
+	display: flex;
+	gap: 12px;
+	padding: 12px 0 0 12px;
+}
+.mainPage .apps > .app{
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.mainPage .apps > .app > span{
+	color: #ffffff;
+	font-size: 10px;
+	margin-top: 3px;
+}
+
+.mainPage .apps > .app > .logoApp{
+	width: 35px;
+	height: 35px;
+	background: var(--col);
+
+	box-shadow: 0 0 5px 0.5px #fff;
+	border-radius: 5px;
+	display: flex;
+	justify-content: center;
+	align-items:center ;
+}
+.mainPage .apps > .app > .lightPower{
+	background-image: url("img/icons8-power-off-button-50(1).png");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 70%;
+	margin: 0;
+}
+.mainPage .apps > .app > .lightPower.active{
+	background-image: url("img/icons8-power-off-button-50\(2\).png");
+	background-color: transparent;
+}
+.mainPage .apps > .app > .logoApp > img{
+	width: 60%;
+	height: 60%;
+}
+.videoPlayer{
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: #1E1E1E;
+	display: flex;
+	align-items: center;
+	clip-path: circle(0% at top left);
+}
+.videoPlayer.active{
+	clip-path: circle(250% at top left);
+	z-index:11;
+	transition: 1s;
+}
+.videoPlayer > span{
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	color:#fff;
+	border: 1px solid #fff;
+	width: 30px;
+	height: 30px;
+	border-radius: 100%;
+	background-image: url("img/icons8-left-arrow-48.png");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 70%;
+	cursor: pointer;
+}
+.videoPlayer > video{
+	width: 100%;
+}
+</style>
+</head>
+<body>
+<div id="all" class="cube"> 
+	<div>
+		<div class="mainPage">
+			<div class="blackScr"></div>
+			<div class="lockPage">
+				<div class="clock">
+					<div>
+						<span id="hour"></span>
+						<span>:</span>
+						<span id="minute"></span>
+						<span>:</span>
+						<span id="second"></span>
+					</div>
+					<div>
+						<span id="weekDay"></span>
+						<span id="monthNumber"></span>
+						<span id="monthName"></span>
+					</div>
+				</div>
+				<p> Tap to Close </p>
+			</div>
+			<div class="appPage">
+				<img src="img/IMG_20240830_190155_370.jpg" alt="" draggable="false">
+				<div class="apps">
+					<div class="app videoApp">
+						<div class="logoApp" style="--col:rgb(171, 0, 177);">
+							<img src="img/icons8-play-48.png" alt="">
+						</div>
+						<span class="nameApp">Video</span>
+					</div>
+					<div class="app">
+						<div class="logoApp lightPower" style="--col:#ffffff;"></div>
+						<span class="nameApp">LightPower</span>
+					</div>
+				</div>
+				<div class="videoPlayer">
+					<video controls>
+						<source type="video/mp4" src="img/93dfaaea5a16f25c9d5d1655e1cf0e6447062195-480p.mp4">
+					</video>
+					<span class="backToHome"></span>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div>
+		<div>
+			<div style="transform: translateZ(1px);"></div>
+			<div style="transform: translateZ(1.5px);"></div>
+			<div style="transform: translateZ(2px);"></div>
+			<div style="transform: translateZ(2.5px);"></div>
+			<div style="transform: translateZ(3px);"></div>
+			<div style="transform: translateZ(3.5px);"></div>
+			<div style="transform: translateZ(4px);"></div>
+		</div>
+		<div id="powerBtn">
+			<div style="transform: translateZ(1px);"></div>
+			<div style="transform: translateZ(1.5px);"></div>
+			<div style="transform: translateZ(2px);"></div>
+			<div style="transform: translateZ(2.5px);"></div>
+			<div style="transform: translateZ(3px);"></div>
+			<div style="transform: translateZ(3.5px);"></div>
+			<div style="transform: translateZ(4px);"></div>
+		</div>
+	</div>		
+	<div>
+		<div class="camera">
+			<div style="transform: translateZ(1px);"></div>
+			<div style="transform: translateZ(1.5px);"></div>
+			<div style="transform: translateZ(2px);"></div>
+			<div style="transform: translateZ(2.5px);"></div>
+			<div style="transform: translateZ(3px);"></div>
+			<div style="transform: translateZ(3.5px);"></div>
+			<div style="transform: translateZ(4px);"></div>
+			<div style="transform: translateZ(4.5px);"></div>
+			<div style="transform: translateZ(5px);" class="last">
+				<div>
+					<div></div>
+					<div></div>
+					<div></div>
+				</div>
+				<div>
+					<div></div>
+					<div></div>
+					<div></div>
+					<div></div>
+				</div>
+				<div>
+					<div></div>
+					<div></div>
+					<div></div>
+					<div></div>
+					<div></div>
+				</div>
+			</div>
+		</div>
+		<div class="lightPower">
+			<div style="transform: translateZ(1px);"></div>
+			<div style="transform: translateZ(1.5px);"></div>
+			<div style="transform: translateZ(2px);" class="last" id="lightPower">
+				<div style="inset: 1px;"></div>
+				<div style="inset: 3px;"></div>
+				<div style="inset: 5px;"></div>
+			</div>
+		</div>
+		<div class="logo">SAMSUNG</div>
+		<div class="prism"></div>
+	</div>
+	<div>
+		<div></div>
+		<div></div>
+	</div>
+	<div>
+		<div></div>
+	</div>
+	<div>
+		<div></div>
+		<div></div>
+		<div></div>
+		<div>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+		</div>
+	</div>		
+</div>
+<span class="guide" onclick="guideline()">Wanna Help?</span>
+<script>
+	// variables
+	const htm = document.documentElement 
+	, element = document.getElementById("all") 
+	, powerBtn = document.getElementById("powerBtn") 
+	, mainPage = document.querySelector(".mainPage")
+	, lockPage = document.querySelector(".lockPage")
+	, lightPowerApp = document.querySelector(".mainPage .apps > .app > .lightPower")
+	, lightPower = document.querySelector("#lightPower")
+	, backToHome = document.querySelector(".backToHome")
+	, videoApp = document.querySelector(".videoApp")
+	, videoPlayer = document.querySelector(".videoPlayer")
+
+	let conditionVideo = "pause"
+
+	// UI/UX functions
+	function guideline(){
+		alert("key1/2/3/4/5/6:Change View || space:Close the Lock Page/Pause & Play Video || ControlLeft:Turn on/off The Phone|| key9:Open Video || key0 : Turn on/off LightPower")
+	}
+	backToHome.addEventListener("click" , ()=>{
+		videoPlayer.classList.remove("active")
+		videoPlayer.firstElementChild.pause()
+		videoPlayer.firstElementChild.currentTime = 0;
+	})
+	videoApp.addEventListener("click" , ()=>{
+		videoPlayer.classList.add("active")
+	})
+	lightPowerApp.addEventListener("click" , ()=>{
+		lightPowerApp.classList.toggle("active")
+		lightPower.classList.toggle("active")
+	})
+	lockPage.addEventListener("click" , ()=>{
+		lockPage.classList.add("active")
+	})
+	mainPage.addEventListener("dblclick" , ()=>{
+		mainPage.classList.add("active")
+	})
+	powerBtn.addEventListener("click" , ()=>{
+		videoPlayer.firstElementChild.pause()
+		mainPage.classList.toggle("active")
+		if(mainPage.classList.contains("active") == false){
+			lockPage.classList.remove("active")
+		}
+	})
+	powerBtn.addEventListener("mouseover" , ()=>{
+		powerBtn.addEventListener("mousedown" , ()=>{
+			powerBtn.classList.add("active")
+		})
+		powerBtn.addEventListener("mouseup" , ()=>{
+			powerBtn.classList.remove("active")
+		})
+	})
+	powerBtn.addEventListener("mouseleave" , ()=>{
+		powerBtn.classList.remove("active")
+	})
+
+	// phone move
+	let startX , startY , newX , newY , currentX = 0 , currentY = 0
+	window.addEventListener("mousedown" , (e)=>{
+		startX = e.clientX
+		startY = e.clientY
+		newY = e.clientY
+		newX = e.clientX
+		htm.style.cursor="move"
+		window.addEventListener("mousemove" , move)
+	})
+
+	function move(f){
+		newX = f.clientX
+		newY = f.clientY
+		element.style.transform = `rotateY(${newX - startX + currentX}deg) rotateX(${-newY - -startY + currentY}deg) rotateZ(0deg)`
+	}
+
+	window.addEventListener("mouseup" , (f)=>{
+		htm.style.cursor="auto"
+		currentX = newX - startX + currentX
+		currentY = -newY - -startY + currentY
+		window.removeEventListener("mousemove" , move)
+	})
+
+	// keys event
+	document.addEventListener('keyup' , (e)=>{
+		if(e.code == "ControlLeft"){
+			powerBtn.classList.remove("active")
+		};
+	})
+	document.addEventListener('keydown', (e)=>{
+		if(lockPage.classList.contains("active")){
+			if(e.code == "Digit0"){
+			lightPower.classList.toggle("active")
+			lightPowerApp.classList.toggle("active")
+			}
+			if(e.code == "Digit9"){
+				videoPlayer.classList.toggle("active")
+				videoPlayer.firstElementChild.pause()
+				videoPlayer.firstElementChild.currentTime = 0;
+			}
+		}
+		if(e.code == "Space" && mainPage.classList.contains("active")){
+			lockPage.classList.add("active")
+		};
+		if(e.code == "Space" && videoPlayer.classList.contains("active")){
+			if(conditionVideo == "pause"){
+				videoPlayer.firstElementChild.play()
+				conditionVideo = "play"
+			}else if(conditionVideo == "play"){
+				videoPlayer.firstElementChild.pause()
+				conditionVideo = "pause"
+			}
+		};
+		if(e.code == "ControlLeft"){
+			videoPlayer.firstElementChild.pause()
+			mainPage.classList.toggle("active")
+			powerBtn.classList.add("active")
+			if(mainPage.classList.contains("active") == false){
+				lockPage.classList.remove("active")
+			}
+		};
+		if(e.code == "Digit1"){
+			element.style.transform = `rotateY(${0}deg) rotateX(${0}deg)`
+			currentX = 0
+			currentY = 0
+		}else if(e.code == "Digit2"){
+			element.style.transform = `rotateY(${-90}deg) rotateX(${0}deg)`
+			currentX = -90
+			currentY = 0
+		}else if(e.code == "Digit3"){
+			element.style.transform = `rotateY(${-180}deg) rotateX(${0}deg)`
+			currentX = -180
+			currentY = 0
+		}else if(e.code == "Digit4"){
+			element.style.transform = `rotateY(${90}deg) rotateX(${0}deg)`
+			currentX = 90
+			currentY = 0
+		}else if(e.code == "Digit5"){
+			element.style.transform = `rotateY(${0}deg) rotateX(${-90}deg)`
+			currentX = 0
+			currentY = -90
+		}else if(e.code == "Digit6"){
+			element.style.transform = `rotateY(${0}deg) rotateX(${90}deg)`
+			currentX = 0
+			currentY = 90
+		}
+	})
+
+	// Clock
+	const daysOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] , monthNames = [
+	"January", "February", "March", "April", "May", "June",
+	"July", "August", "September", "October", "November", "December"
+	];
+	function clock(){
+		let date = new Date()
+		hour.innerText = date.getHours() < 10 ? "0" + date.getHours() : date.getHours();
+		minute.innerText = date.getMinutes() < 10 ? "0" + date.getMinutes() : date.getMinutes();
+		second.innerText = date.getSeconds() < 10 ? "0" + date.getSeconds() : date.getSeconds();
+		monthName.innerText = monthNames[date.getMonth()]
+		monthNumber.innerText = date.getDate()
+		weekDay.innerText = daysOfWeek[date.getDay()]
+	}
+	clock()
+	setInterval(clock , 1000)
+</script>
+</body>
+</html>
